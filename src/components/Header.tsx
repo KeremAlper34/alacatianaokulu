@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Phone, MapPin, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logo from "@/assets/logo.webp";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -37,9 +38,7 @@ const Header = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <a href="#home" className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full gradient-hero flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-xl">A</span>
-            </div>
+            <img src={logo} alt="Alaçatı Anaokulu Logo" className="w-14 h-14 object-contain" />
             <div className="hidden sm:block">
               <h1 className="font-bold text-lg text-foreground leading-tight">
                 Alaçatı Anaokulu

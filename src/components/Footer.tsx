@@ -1,4 +1,5 @@
 import { MapPin, Phone, Heart } from "lucide-react";
+import logo from "@/assets/logo.webp";
 
 const Footer = () => {
   return (
@@ -8,9 +9,7 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-full gradient-hero flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-xl">A</span>
-              </div>
+              <img src={logo} alt="Alaçatı Anaokulu Logo" className="w-14 h-14 object-contain bg-background rounded-full p-1" />
               <div>
                 <h3 className="font-bold text-lg">Alaçatı Anaokulu</h3>
                 <p className="text-sm opacity-70">Özel Sultanbeyli</p>

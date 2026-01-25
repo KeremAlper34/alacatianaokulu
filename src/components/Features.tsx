@@ -49,7 +49,7 @@ const Features = () => {
             Neden Biz?
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Alaçatı Anaokulu <span className="text-gradient">Farkı</span>
+            Alaçatı Anaokulu Farkı
           </h2>
           <p className="text-muted-foreground">
             Çocuklarınızın güvenli ve mutlu bir ortamda, kendi potansiyellerini keşfetmelerini sağlıyoruz.
