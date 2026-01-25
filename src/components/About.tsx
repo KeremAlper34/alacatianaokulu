@@ -56,7 +56,7 @@ const About = () => {
             </span>
 
             <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-              Geleceği <span className="text-gradient">Sevgi ve Güvenle</span> İnşa Ediyoruz
+              Geleceği Sevgi ve Güvenle İnşa Ediyoruz
             </h2>
 
             <p className="text-muted-foreground leading-relaxed">

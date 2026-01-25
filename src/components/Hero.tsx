@@ -23,9 +23,7 @@ const Hero = () => {
             </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight text-foreground">
-              Geleceği{" "}
-              <span className="text-gradient">Sevgi ve Güvenle</span>{" "}
-              İnşa Ediyoruz
+              Geleceği Sevgi ve Güvenle İnşa Ediyoruz
             </h1>
 
             <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">

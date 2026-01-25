@@ -15,7 +15,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 220 20% 20%;
 
-    --primary: 24 85% 55%;
+    --primary: 340 58% 60%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 152 45% 50%;
@@ -38,21 +38,21 @@
 
     /* Custom kindergarten tokens */
     --warm-cream: 45 40% 95%;
-    --soft-peach: 24 60% 92%;
+    --soft-peach: 340 40% 95%;
     --playful-yellow: 45 90% 60%;
     --nature-green: 152 45% 50%;
     --sky-blue: 199 80% 55%;
-    --coral: 16 85% 60%;
+    --coral: 340 58% 60%;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(24 85% 55%) 0%, hsl(16 85% 60%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(340 58% 60%) 0%, hsl(340 58% 50%) 100%);
     --gradient-warm: linear-gradient(180deg, hsl(45 40% 95%) 0%, hsl(0 0% 100%) 100%);
     --gradient-playful: linear-gradient(135deg, hsl(199 80% 55%) 0%, hsl(152 45% 50%) 100%);
 
     /* Shadows */
-    --shadow-soft: 0 4px 20px -4px hsl(24 85% 55% / 0.15);
+    --shadow-soft: 0 4px 20px -4px hsl(340 58% 60% / 0.15);
     --shadow-card: 0 8px 30px -8px hsl(220 20% 20% / 0.1);
-    --shadow-hover: 0 12px 40px -8px hsl(24 85% 55% / 0.25);
+    --shadow-hover: 0 12px 40px -8px hsl(340 58% 60% / 0.25);
   }
 
   .dark {

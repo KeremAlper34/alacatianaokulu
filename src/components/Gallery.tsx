@@ -28,7 +28,7 @@ const Gallery = () => {
             Galeri
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Okulumuzdan <span className="text-gradient">Kareler</span>
+            Okulumuzdan Kareler
           </h2>
           <p className="text-muted-foreground">
             Modern sınıflarımız, geniş bahçemiz ve güvenli ortamımızı keşfedin.
