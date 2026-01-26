@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { MapPin, Phone, Clock, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 
 const contactInfo = [
   {
@@ -33,6 +35,55 @@ const contactInfo = [
 ];
 
 const Contact = () => {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({
+    parentName: "",
+    phone: "",
+    childName: "",
+    birthDate: "",
+    message: "",
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!formData.parentName || !formData.phone || !formData.childName) {
+      toast({
+        title: "Eksik Bilgi",
+        description: "Lütfen zorunlu alanları doldurun.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const message = `🏫 *Alaçatı Anaokulu Kayıt Talebi*
+
+👤 *Veli Bilgileri:*
+Ad Soyad: ${formData.parentName}
+Telefon: ${formData.phone}
+
+👶 *Çocuk Bilgileri:*
+Ad: ${formData.childName}
+${formData.birthDate ? `Doğum Tarihi: ${formData.birthDate}` : ""}
+
+${formData.message ? `📝 *Mesaj:*\n${formData.message}` : ""}`;
+
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/905323493974?text=${encodedMessage}`;
+    
+    window.open(whatsappUrl, "_blank");
+    
+    toast({
+      title: "Yönlendiriliyorsunuz",
+      description: "WhatsApp açılıyor...",
+    });
+  };
+
   return (
     <section id="contact" className="section-padding">
       <div className="container-custom">
@@ -92,24 +143,30 @@ const Contact = () => {
           {/* Contact Form */}
           <div className="bg-card rounded-2xl p-8 shadow-card">
             <h3 className="text-xl font-bold text-foreground mb-6">Kayıt Formu</h3>
-            <form className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">
-                    Veli Adı Soyadı
+                    Veli Adı Soyadı *
                   </label>
                   <input
                     type="text"
+                    name="parentName"
+                    value={formData.parentName}
+                    onChange={handleInputChange}
                     className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
                     placeholder="Adınız Soyadınız"
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">
-                    Telefon
+                    Telefon *
                   </label>
                   <input
                     type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleInputChange}
                     className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
                     placeholder="05XX XXX XX XX"
                   />
@@ -119,10 +176,13 @@ const Contact = () => {
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">
-                    Çocuğun Adı
+                    Çocuğun Adı *
                   </label>
                   <input
                     type="text"
+                    name="childName"
+                    value={formData.childName}
+                    onChange={handleInputChange}
                     className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
                     placeholder="Çocuğunuzun adı"
                   />
@@ -133,6 +193,9 @@ const Contact = () => {
                   </label>
                   <input
                     type="date"
+                    name="birthDate"
+                    value={formData.birthDate}
+                    onChange={handleInputChange}
                     className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
                   />
                 </div>
@@ -143,6 +206,9 @@ const Contact = () => {
                   Mesajınız
                 </label>
                 <textarea
+                  name="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
                   rows={4}
                   className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none resize-none"
                   placeholder="Sormak istediğiniz sorular..."
@@ -158,7 +224,7 @@ const Contact = () => {
               </Button>
 
               <p className="text-xs text-muted-foreground text-center">
-                Formunuz bize ulaştığında en kısa sürede sizinle iletişime geçeceğiz.
+                Butona tıkladığınızda WhatsApp üzerinden bilgileriniz bize iletilecektir.
               </p>
             </form>
           </div>
