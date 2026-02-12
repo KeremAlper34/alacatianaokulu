@@ -114,6 +114,11 @@ ${formData.message ? `📝 *Mesaj:*\n${formData.message}` : ""}`;
                   className={`bg-card rounded-2xl p-5 shadow-soft hover:shadow-hover transition-all ${
                     item.link ? "cursor-pointer hover:-translate-y-1" : ""
                   }`}
+                  onClick={() => {
+                    if (item.link?.startsWith("tel:")) {
+                      gtag_report_conversion(item.link);
+                    }
+                  }}
                 >
                   <div className={`w-12 h-12 rounded-xl ${item.color} flex items-center justify-center mb-3`}>
                     <item.icon className="h-6 w-6" />
