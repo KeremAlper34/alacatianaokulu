@@ -68,6 +68,7 @@ const Hero = () => {
               <a 
                 href="tel:+905323493974"
                 className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+                onClick={() => gtag_report_conversion('tel:+905323493974')}
               >
                 <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
                   <Phone className="h-5 w-5 text-accent" />

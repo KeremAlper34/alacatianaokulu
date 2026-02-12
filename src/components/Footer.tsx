@@ -44,6 +44,7 @@ const Footer = () => {
                 <a 
                   href="tel:+905323493974" 
                   className="flex items-center gap-3 opacity-70 hover:opacity-100 transition-opacity"
+                  onClick={() => gtag_report_conversion('tel:+905323493974')}
                 >
                   <Phone className="h-5 w-5" />
                   <span>0532 349 39 74</span>
