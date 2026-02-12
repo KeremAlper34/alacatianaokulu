@@ -9,6 +9,22 @@
       gtag('js', new Date());
       gtag('config', 'AW-17843255327');
     </script>
+    <script>
+      function gtag_report_conversion(url) {
+        var callback = function () {
+          if (typeof(url) != 'undefined') {
+            window.location = url;
+          }
+        };
+        gtag('event', 'conversion', {
+            'send_to': 'AW-17843255327/FMgSCPzVqvcbEJ_wqbxC',
+            'value': 1.0,
+            'currency': 'TRY',
+            'event_callback': callback
+        });
+        return false;
+      }
+    </script>
     
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
