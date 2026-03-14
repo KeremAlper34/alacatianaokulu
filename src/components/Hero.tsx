@@ -35,9 +35,15 @@ const Hero = () => {
               <Button 
                 asChild
                 size="lg"
-                className="gradient-hero text-primary-foreground font-semibold rounded-full px-8 shadow-soft hover:shadow-hover transition-all"
+                className="gradient-hero text-primary-foreground font-bold rounded-full px-10 py-6 text-lg shadow-soft hover:shadow-hover transition-all animate-pulse hover:animate-none"
               >
-                <a href="#contact">Hemen Kayıt Ol</a>
+                <a 
+                  href="tel:+905323493974"
+                  onClick={() => gtag_report_conversion('tel:+905323493974')}
+                >
+                  <Phone className="h-5 w-5 mr-2" />
+                  Kampanyalı Fiyatı Öğren
+                </a>
               </Button>
               
               <Button 
